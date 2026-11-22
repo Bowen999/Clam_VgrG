@@ -1,0 +1,138 @@
+:root {
+  --bg: #f5f7fa;
+  --card: #ffffff;
+  --ink: #1f2733;
+  --text: #3b4452;
+  --muted: #6b7280;
+  --line: #e3e7ee;
+  --accent: #1f4e8c;
+  --accent-soft: #e8eef8;
+  --control: #6b7280;
+  --vgrg: #b2182b;
+  --inhib: #d08c1e;
+  --up: #b2182b;
+  --down: #2166ac;
+  --radius: 12px;
+  --shadow: 0 1px 2px rgba(16, 24, 40, .04), 0 4px 14px rgba(16, 24, 40, .05);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+.wrap { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 16px; }
+a { color: var(--accent); }
+.muted { color: var(--muted); }
+.hint { color: var(--muted); font-size: 13px; margin: 0; }
+.note { color: var(--muted); font-size: 13px; margin: 12px 0 0; }
+
+/* ------------------------------------------------ header */
+.hero { background: var(--card); padding: 36px 0 20px; }
+.hero h1 { font-size: clamp(24px, 3.2vw, 32px); line-height: 1.2; margin: 0 0 16px; letter-spacing: -.015em; font-weight: 700; }
+.groups { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { display: inline-flex; align-items: center; gap: 8px; background: var(--card); border: 1px solid var(--line);
+        border-radius: 999px; padding: 4px 12px; font-size: 13px; font-weight: 600; }
+.chip.plain { color: var(--muted); font-weight: 500; }
+.dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.g-control { background: var(--control); }
+.g-vgrg { background: var(--vgrg); }
+.g-inhib { background: var(--inhib); }
+
+.tabs { position: sticky; top: 0; z-index: 20; background: rgba(255, 255, 255, .95);
+        backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+.tabs .wrap { display: flex; gap: 4px; overflow-x: auto; }
+.tabs a { padding: 12px 14px; color: var(--muted); text-decoration: none; font-weight: 600; font-size: 14px;
+          border-bottom: 2px solid transparent; white-space: nowrap; }
+.tabs a:hover { color: var(--ink); }
+.tabs a.on { color: var(--accent); border-bottom-color: var(--accent); }
+
+main { padding: 24px 16px 40px; }
+.panel[hidden] { display: none; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 20px; }
+
+/* ------------------------------------------------ overview */
+.omics { margin-bottom: 20px; padding: 18px 22px 12px; }
+.omics-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.omics-head h2 { margin: 0; font-size: 18px; font-weight: 700; letter-spacing: -.01em; }
+.meta { margin: 0; font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.meta b { color: var(--ink); font-weight: 700; }
+.meta span { margin: 0 8px; color: #c2c8d1; }
+.omics-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 16px; }
+.plot-sm { height: 320px; }
+.plot-md { height: 330px; margin: 6px 0; }
+.caveat { font-size: 13px; color: var(--muted); margin: 4px 0 6px; padding-left: 10px; border-left: 2px solid #e2c27a; }
+
+/* ------------------------------------------------ molecules */
+.explore { display: grid; grid-template-columns: 330px 1fr; gap: 18px; align-items: start; }
+.finder { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow);
+          padding: 14px; position: sticky; top: 60px; }
+.seg { display: grid; grid-template-columns: repeat(3, 1fr); background: #eef1f5; border-radius: 9px; padding: 3px; margin-bottom: 10px; }
+.seg button { border: 0; background: transparent; padding: 7px 4px; border-radius: 7px; font: inherit; font-size: 13px;
+              font-weight: 600; color: var(--muted); cursor: pointer; }
+.seg button.on { background: var(--card); color: var(--ink); box-shadow: 0 1px 3px rgba(16, 24, 40, .12); }
+input[type=search] { width: 100%; font: inherit; font-size: 14px; padding: 9px 12px; border: 1px solid var(--line);
+                     border-radius: 9px; background: #fbfcfd; outline: none; }
+input[type=search]:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); background: #fff; }
+.toggle { display: flex; align-items: center; gap: 7px; font-size: 13px; color: var(--text); margin: 10px 0 6px; cursor: pointer; }
+.results { list-style: none; margin: 8px 0 0; padding: 0; max-height: 58vh; overflow-y: auto; border-top: 1px solid var(--line); }
+.results li { padding: 9px 8px; border-bottom: 1px solid var(--line); cursor: pointer; display: flex; justify-content: space-between;
+              gap: 10px; align-items: center; border-radius: 6px; }
+.results li:hover { background: #f4f7fb; }
+.results li.on { background: var(--accent-soft); }
+.results .nm { font-size: 13.5px; font-weight: 600; line-height: 1.3; }
+.results .id { font-size: 12px; color: var(--muted); }
+.fc { font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--muted); }
+.fc.up { color: var(--up); }
+.fc.down { color: var(--down); }
+.detail-head { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; }
+.detail h2 { margin: 0 0 2px; font-size: 21px; line-height: 1.25; letter-spacing: -.01em; }
+.detail .muted { margin: 0; font-size: 13.5px; }
+.badge { background: #fdecee; color: var(--vgrg); border: 1px solid #f6c9cf; font-size: 12px; font-weight: 700;
+         border-radius: 999px; padding: 4px 10px; white-space: nowrap; }
+.stat-table { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+.stat-table th, .stat-table td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.stat-table th { font-size: 12px; color: var(--muted); font-weight: 700; }
+.stat-table td:first-child { color: var(--text); }
+.stat-table td.sig { font-weight: 700; }
+
+/* ------------------------------------------------ gene sets */
+.table-tools { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; margin-bottom: 12px; }
+.table-tools input[type=search] { max-width: 320px; }
+.table-tools .toggle { margin: 0; }
+.table-scroll { overflow-x: auto; }
+.gs-table { width: 100%; border-collapse: collapse; font-size: 13.5px; font-variant-numeric: tabular-nums; }
+.gs-table th, .gs-table td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: left; }
+.gs-table thead th { font-size: 12px; color: var(--muted); font-weight: 700; }
+.gs-table th.grp { text-align: center; border-bottom: 1px solid #cfd6e0; color: var(--ink); }
+.gs-table .num { text-align: right; white-space: nowrap; }
+.gs-table .go { color: var(--muted); font-size: 12px; display: block; }
+.nes { display: flex; align-items: center; gap: 8px; min-width: 130px; }
+.nes .bar { position: relative; width: 70px; height: 8px; background: #eef1f5; border-radius: 4px; }
+.nes .bar span { position: absolute; top: 0; height: 8px; border-radius: 4px; }
+.nes .bar::after { content: ""; position: absolute; left: 50%; top: -2px; width: 1px; height: 12px; background: #b8c0cc; }
+.sig-cell { font-weight: 700; }
+.more { margin-top: 12px; font: inherit; font-size: 14px; font-weight: 600; color: var(--accent); background: var(--accent-soft);
+        border: 0; border-radius: 8px; padding: 8px 14px; cursor: pointer; }
+
+/* ------------------------------------------------ methods */
+.method-table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+.method-table th { width: 140px; text-align: left; vertical-align: top; padding: 12px 16px 12px 0; font-weight: 700; }
+.method-table td { padding: 12px 0; color: var(--text); }
+.method-table tr + tr th, .method-table tr + tr td { border-top: 1px solid var(--line); }
+
+.foot { color: var(--muted); font-size: 13px; padding-bottom: 40px; text-align: center; }
+.foot p { margin: 0; }
+
+/* ------------------------------------------------ responsive */
+@media (max-width: 900px) {
+  .omics-grid { grid-template-columns: 1fr; }
+  .explore { grid-template-columns: 1fr; }
+  .finder { position: static; }
+  .results { max-height: 300px; }
+  .method-table th { width: 110px; }
+}
